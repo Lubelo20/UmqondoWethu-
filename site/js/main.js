@@ -20,6 +20,17 @@ if (page) {
   if (activeLink) activeLink.classList.add('active');
 }
 
+// Hero video — keep it playing even if the browser blocks autoplay on load
+// (e.g. Safari "Never Auto-Play", iOS/Mac Low Power Mode). Without this the
+// poster image stays visible instead of the video.
+const heroVideo = document.querySelector('.hero__video');
+if (heroVideo) {
+  const playHero = () => heroVideo.play().catch(() => {});
+  playHero();
+  ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(evt =>
+    window.addEventListener(evt, playHero, { once: true, passive: true }));
+}
+
 // Scroll reveal
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });

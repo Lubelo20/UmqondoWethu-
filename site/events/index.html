@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — UmqondoWethu Automotive Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Events list ── */
+    .events-list { display: flex; flex-direction: column; gap: 3rem; margin-top: 3rem; }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2.5rem;
+      align-items: stretch;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(12,27,51,.06);
+    }
+    .event-card__media {
+      position: relative;
+      background: var(--navy);
+      min-height: 100%;
+    }
+    .event-card__media img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      display: block;
+    }
+    .event-card__date {
+      position: absolute; top: 1.2rem; left: 1.2rem;
+      background: var(--red); color: #fff;
+      border-radius: 8px; padding: .7rem 1rem;
+      text-align: center; line-height: 1;
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .event-card__date .day   { display:block; font-family: var(--serif); font-size: 1.9rem; font-weight: 500; }
+    .event-card__date .month { display:block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; margin-top: .2rem; }
+
+    .event-card__body { padding: 2.4rem 2.4rem 2.4rem 0; display: flex; flex-direction: column; }
+    .event-card__eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .7rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--red); margin-bottom: .9rem;
+    }
+    .event-card__title {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.1; color: var(--navy);
+    }
+    .event-card__tagline { font-style: italic; color: var(--steel); margin-top: .5rem; font-size: 1.02rem; }
+
+    .event-card__meta {
+      display: flex; flex-wrap: wrap; gap: .6rem 1.4rem;
+      margin: 1.3rem 0; padding: 1rem 0;
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    }
+    .event-card__meta span { display: inline-flex; align-items: center; gap: .45rem; font-size: .86rem; color: var(--ink); }
+    .event-card__meta span b { font-weight: 500; }
+
+    .event-card__desc { color: var(--steel); line-height: 1.7; font-size: .96rem; }
+
+    .event-packages { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
+    .event-package {
+      border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.2rem; background: var(--mist);
+    }
+    .event-package__name { font-weight: 600; font-size: .82rem; color: var(--navy); }
+    .event-package__price { font-family: var(--serif); font-size: 1.5rem; color: var(--red); margin: .2rem 0 .6rem; }
+    .event-package ul { list-style: none; padding: 0; margin: 0; }
+    .event-package li { font-size: .78rem; color: var(--steel); padding-left: 1rem; position: relative; margin-bottom: .3rem; }
+    .event-package li::before { content: ''; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+
+    .event-card__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: auto; padding-top: 1.6rem; }
+
+    /* ── Highlights / media ── */
+    .events-media { margin-top: 4.5rem; padding-bottom: 1rem; }
+    .events-media__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.8rem; }
+    .events-media__item {
+      border-radius: 10px; overflow: hidden; background: var(--navy);
+      aspect-ratio: 3/4; box-shadow: 0 8px 30px rgba(0,0,0,.12);
+    }
+    .events-media__item img, .events-media__item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media(max-width:880px){
+      .event-card { grid-template-columns: 1fr; }
+      .event-card__media { min-height: 320px; aspect-ratio: 16/10; }
+      .event-card__body { padding: 0 1.6rem 2rem; }
+      .event-packages { grid-template-columns: 1fr; }
+      .events-media__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width:520px){
+      .events-media__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="events">
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu__close" id="mobileClose">✕</button>
+  <a href="../services/index.html" data-page="services">Services</a>
+  <a href="../about/index.html" data-page="about">About</a>
+  <a href="../gallery/index.html" data-page="gallery">Gallery</a>
+  <a href="index.html" data-page="events">Events</a>
+  <a href="../contact/index.html" data-page="contact">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="../../index.html" class="nav__logo">
+        <img src="../logo1-nobg.png" class="nav__logo-img" alt="Umqondo">
+        <span>UMQONDO<span style="color:var(--red)">WETHU</span></span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="../services/index.html" data-page="services">Services</a></li>
+        <li><a href="../about/index.html" data-page="about">About</a></li>
+        <li><a href="../gallery/index.html" data-page="gallery">Gallery</a></li>
+        <li><a href="index.html" data-page="events">Events</a></li>
+        <li><a href="../contact/index.html" data-page="contact">Contact</a></li>
+        <li><a href="../contact/index.html" class="nav__cta">Get a Quote</a></li>
+      </ul>
+      <div class="nav__phone">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.7A16 16 0 0 0 15.3 16l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +27 78 622 3345
+      </div>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- EVENTS -->
+<section class="section section--page-top">
+  <div class="container">
+
+    <div class="section__header reveal">
+      <div class="label">What's On</div>
+      <h2 class="section__h2">Upcoming<br><em>Events</em></h2>
+      <p class="section__sub">Where the South African automotive industry comes together to compete, connect, and celebrate. Join UmqondoWethu at the events moving our industry forward.</p>
+    </div>
+
+    <div class="events-list">
+
+      <!-- EVENT 1 — Automotive Golf Day -->
+      <article class="event-card reveal">
+        <div class="event-card__media">
+          <img src="EventIMG/golfday-flyer.jpeg" alt="South African Automotive Golf Day">
+          <div class="event-card__date">
+            <span class="day">16</span>
+            <span class="month">Oct 2026</span>
+          </div>
+        </div>
+        <div class="event-card__body">
+          <div class="event-card__eyebrow">Transport Month · In partnership with the OG Molefe Foundation</div>
+          <h3 class="event-card__title">South African Automotive Golf Day</h3>
+          <div class="event-card__tagline">Driving Connections. Building the Future.</div>
+          <div class="event-card__meta">
+            <span>📅 <b>16 October 2026</b></span>
+            <span>📍 <b>Zimbali Lakes</b></span>
+            <span>⛳ <b>Brands vs Brands · Dealership vs Dealership</b></span>
+          </div>
+          <p class="event-card__desc">A day where the industry meets on the fairway to compete, connect and celebrate. Held during Transport Month, the Automotive Golf Day brings brands and dealerships together — moving the nation and driving the economy. Choose your package and secure your four-ball.</p>
+          <div class="event-packages">
+            <div class="event-package">
+              <div class="event-package__name">Dealership Players Package</div>
+              <div class="event-package__price">R10 000 <span style="font-size:.7rem;color:var(--steel)">/ four ball</span></div>
+              <ul>
+                <li>Golf shirt &amp; cap</li>
+                <li>Green fees &amp; halfway house</li>
+                <li>Spit braai</li>
+                <li>Dinner — Leadership &amp; Recognition Launch</li>
+              </ul>
+            </div>
+            <div class="event-package">
+              <div class="event-package__name">Automotive Team Package</div>
+              <div class="event-package__price">R4 000 <span style="font-size:.7rem;color:var(--steel)">/ four ball</span></div>
+              <ul>
+                <li>Golf t-shirt &amp; cap</li>
+                <li>Green fees &amp; halfway house</li>
+                <li>Spit braai experience</li>
+              </ul>
+            </div>
+          </div>
+          <div class="event-card__actions">
+            <a href="https://wa.me/27786223345?text=Hi+UmqondoWethu!+I'd+like+to+book+a+four-ball+for+the+Automotive+Golf+Day+(16+October+2026)." class="btn btn--primary" target="_blank" rel="noopener">
+              Book Your Four-Ball
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="../contact/index.html" class="btn btn--ghost">Enquire</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- EVENT 2 — Leadership & Recognition Launch -->
+      <article class="event-card reveal">
+        <div class="event-card__media">
+          <img src="EventIMG/leadership-launch.jpeg" alt="Automotive Leadership &amp; Recognition Launch">
+          <div class="event-card__date">
+            <span class="day">Oct</span>
+            <span class="month">2026</span>
+          </div>
+        </div>
+        <div class="event-card__body">
+          <div class="event-card__eyebrow">By Invitation Only</div>
+          <h3 class="event-card__title">Automotive Leadership &amp; Recognition Launch</h3>
+          <div class="event-card__tagline">Honouring Excellence.</div>
+          <div class="event-card__meta">
+            <span>📅 <b>October 2026</b></span>
+            <span>📍 <b>Venue to be confirmed</b></span>
+            <span>🔒 <b>By invitation only</b></span>
+          </div>
+          <p class="event-card__desc">An exclusive evening honouring the visionary leaders, industry innovators and exceptional contributors shaping South Africa's automotive future — and the launch of the Automotive Leadership &amp; Recognition Magazine. Celebrating leadership, driving the future.</p>
+          <div class="event-card__actions">
+            <a href="https://wa.me/27786223345?text=Hi+UmqondoWethu!+I'd+like+more+information+about+the+Automotive+Leadership+%26+Recognition+Launch." class="btn btn--primary" target="_blank" rel="noopener">
+              Request an Invitation
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="../contact/index.html" class="btn btn--ghost">Enquire</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- EVENT 3 — Automotive Awards -->
+      <article class="event-card reveal">
+        <div class="event-card__media">
+          <img src="EventIMG/awards.jpeg" alt="South African Automotive Awards">
+          <div class="event-card__date">
+            <span class="day">Oct</span>
+            <span class="month">2027</span>
+          </div>
+        </div>
+        <div class="event-card__body">
+          <div class="event-card__eyebrow">ICC Durban · By Nomination &amp; Booking</div>
+          <h3 class="event-card__title">South African Automotive Awards</h3>
+          <div class="event-card__tagline">Celebrating Excellence. Driving the Future.</div>
+          <div class="event-card__meta">
+            <span>📅 <b>October 2027</b></span>
+            <span>📍 <b>ICC Durban Convention Centre</b></span>
+            <span>🏆 <b>By nomination &amp; booking</b></span>
+          </div>
+          <p class="event-card__desc">The flagship celebration of outstanding leadership, innovation and industry excellence across South African automotive — hosted at the ICC Durban International Convention Centre. Nominate a leader, a team or a dealership driven by excellence.</p>
+          <div class="event-card__actions">
+            <a href="https://wa.me/27786223345?text=Hi+UmqondoWethu!+I'd+like+to+nominate+%2F+book+for+the+South+African+Automotive+Awards+(October+2027)." class="btn btn--primary" target="_blank" rel="noopener">
+              Nominate / Book
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="../contact/index.html" class="btn btn--ghost">Enquire</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- HIGHLIGHTS / MEDIA -->
+    <div class="events-media reveal">
+      <div class="label">Event Media</div>
+      <h3 class="section__h2" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:.5rem">A Closer <em>Look</em></h3>
+      <div class="events-media__grid">
+        <div class="events-media__item"><video controls muted loop playsinline poster="EventIMG/golfday-team.jpeg"><source src="EventIMG/video1.mp4" type="video/mp4"></video></div>
+        <div class="events-media__item"><video controls muted loop playsinline poster="EventIMG/golfday-merch.jpeg"><source src="EventIMG/video2.mp4" type="video/mp4"></video></div>
+        <div class="events-media__item"><img src="EventIMG/golfday-team.jpeg" alt="Automotive Team Package"></div>
+        <div class="events-media__item"><img src="EventIMG/golfday-merch.jpeg" alt="Golf Day apparel &amp; merchandise"></div>
+        <div class="events-media__item"><img src="EventIMG/magazine.jpeg" alt="Automotive Leadership &amp; Recognition Magazine"></div>
+        <div class="events-media__item"><img src="EventIMG/awards.jpeg" alt="South African Automotive Awards"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__logo">
+          <img src="../logo1-nobg.png" class="nav__logo-img" alt="Umqondo">
+          <span>UMQONDO<span style="color:var(--red)">WETHU</span></span>
+        </div>
+        <p class="footer__brand-tagline">UmqondoWethu — South Africa's trusted automotive logistics and dealership support partner. Moving vehicles, powering dealerships — since 2008.</p>
+      </div>
+      <div>
+        <div class="footer__col-h">Services</div>
+        <div class="footer__col-links">
+          <a href="../services/index.html">Vehicle Storage</a>
+          <a href="../services/index.html">Professional Drivers</a>
+          <a href="../services/index.html">Washbay Management</a>
+          <a href="../services/index.html">Digital Development</a>
+          <a href="../services/index.html">Gift Presentation</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-h">Company</div>
+        <div class="footer__col-links">
+          <a href="../about/index.html" data-page="about">About UmqondoWethu</a>
+          <a href="../about/index.html#team">Our Team</a>
+          <a href="../gallery/index.html">Gallery</a>
+          <a href="index.html" data-page="events">Events</a>
+          <a href="../contact/index.html" data-page="contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-h">Contact</div>
+        <div class="footer__col-links">
+          <a href="tel:+27786223345">+27 78 622 3345</a>
+          <a href="mailto:info@umqondo.co.za">info@umqondo.co.za</a>
+          <a href="#">Essenwood, Durban</a>
+          <a href="#">Mon – Sat: 08:00 – 18:00</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 UmqondoWethu Logistics (Pty) Ltd. All rights reserved. Proudly South African.</span>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">BBBEE Certificate</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
