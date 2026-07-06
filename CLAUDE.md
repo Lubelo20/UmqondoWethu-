@@ -4,76 +4,78 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the marketing website for **Umqondo Logistics (Pty) Ltd** — a South African automotive logistics and dealership support company. The entire site is a single self-contained file with no build step, package manager, or framework.
+This is the marketing website for **Umqondo Logistics (Pty) Ltd** (branded **UmqondoWethu**) — a South African automotive logistics and dealership support company. It is a static, multi-page site with no build step, package manager, or framework. Each page is plain HTML with a shared stylesheet and JS.
 
 ## Running the Site
 
-Open `umqondo-clean.html` directly in a browser, or serve it locally:
+Serve from the repo root with a server that supports **HTTP Range requests** (required to stream the hero video):
 
 ```bash
-python3 -m http.server 8080
-# then visit http://localhost:8080/umqondo-clean.html
+npx serve            # Node is available; streams video correctly
+# then visit the printed URL, e.g. http://localhost:3000/index.html
 ```
+
+Do **not** use `python3 -m http.server` for previewing: Python's `SimpleHTTPRequestHandler` ignores Range requests, so the hero `<video>` stalls and only its poster image shows. The video is fine — it plays on any real host.
+
+**Live site:** GitHub Pages deploys from the `main` branch root → https://lubelo20.github.io/UmqondoWethu-/
 
 There are no tests, no linting config, and no compilation step.
 
-## File Structure
+## Structure
 
-| File | Purpose |
+The homepage lives at the repo root; every other page is `site/<name>/index.html`.
+
+| Path | Purpose |
 |---|---|
-| `umqondo-clean.html` | Entire website — HTML, CSS, and JS in one file |
-| `Logo.jpeg` | Company logo |
-| `CEO.jpeg` | Photo of Selby Gumede (Founder & CEO) |
-| `team.jpeg` | Team group photo |
-| `Home.jpeg`, `image1–4.jpeg` | Hero / section imagery |
-| `video1.mp4` | Brand/promo video |
-| `Umqondo-latest-1.pdf` | Company profile document |
+| `index.html` | Homepage — hero (autoplay video), stats band, clients bar, home-images grid, footer |
+| `site/services/index.html` | Services — 6-card grid |
+| `site/about/index.html` | About — company story, team, "Download Company Profile" |
+| `site/gallery/index.html` | Gallery — image/video grid with lightbox |
+| `site/events/index.html` | Events — event cards (e.g. Automotive Golf Day) |
+| `site/contact/index.html` | Contact — details, WhatsApp CTA, quote form |
+| `site/css/style.css` | Shared stylesheet (design tokens + all component styles) |
+| `site/js/main.js` | Shared JS (nav, mobile menu, active link, hero video, scroll-reveal, form) |
+| `site/logo1-nobg.png` | Logo used in nav/footer (referenced as `../logo1-nobg.png` from subpages) |
+| `site/video/video1.mp4` | Hero brand video (H.264, web-optimised) |
+| `site/Home.jpeg`, `site/CEO.jpeg`, `site/team.jpeg` | Hero / about imagery |
+| `images/home*.{jpeg,JPG}` | Homepage image grid |
+| `site/gallery/GalleryIMG/`, `site/events/EventIMG/` | Gallery and event media |
+| `site/about/docs/company-profile.pdf` | Company profile (linked from About page) |
 
-## Architecture of `umqondo-clean.html`
+Each subpage has its own `css/` and `js/` copy, but they mirror the shared `site/css/style.css` and `site/js/main.js`. **A change to shared behaviour (nav, reveal, form, tokens) must be applied to every page's copy** — there is no single source of truth. Cross-page links are relative (`../about/index.html`, home is `../../index.html`).
 
-The file is structured in clearly labelled sections (marked with `/* ═══ */` banners in CSS and `<!-- ══════ -->` comments in HTML):
+## Shared JavaScript behaviours (`site/js/main.js` and per-page copies)
 
-**CSS (lines 9–750)** — all styles are inline, organised as:
-1. **Design tokens** — CSS custom properties in `:root` (colours, fonts, spacing). Edit these to retheme the whole site.
-2. **Component styles** — one block per section (nav, hero, clients, services, process, about, stats-band, team, contact, footer, mobile-menu).
-3. **Responsive breakpoints** at the bottom: `1024px`, `768px`, `480px`.
-
-**HTML (lines 752–1359)**:
-- `#mobileMenu` — full-screen overlay nav
-- `<nav class="nav">` — fixed top navigation
-- `<section class="hero">` — two-column hero with a decorative dashboard graphic
-- `.clients` — auto-scrolling client logo bar (CSS `@keyframes slide`)
-- `<section id="services">` — 3-column service card grid
-- `.stats-band` — 4-stat highlight bar
-- `<section id="process">` — 4-step process + sticky metrics panel
-- `<section id="about">` — split layout with company story
-- `<section id="team">` — 4-person team grid
-- `<section id="contact">` — contact info + quote request form
-- `<footer>` — links and legal
-
-**JavaScript (lines 1337–1358)** — three small behaviours:
 - Nav shadow on scroll (`scrollY > 60`)
-- Mobile menu open/close
-- Scroll-reveal via `IntersectionObserver` on `.reveal` elements
-- Form submit feedback (turns button green, no actual submission)
+- Mobile menu open/close (`#hamburger` / `#mobileClose`)
+- Active nav link — matches `data-page` on `<body>` to nav anchors
+- **Hero video** — calls `.play()` on load and re-tries on first user interaction, so the video keeps playing even when a browser blocks autoplay (Safari "Never Auto-Play", Low Power Mode)
+- Scroll-reveal via `IntersectionObserver` on `.reveal` elements (adds `.in`) — above-the-fold reveal elements briefly appear blank on first paint, which is expected
+- Contact form (`submitForm()`) — see below
 
-## Key Design Tokens
+## Key Design Tokens (`site/css/style.css` `:root`)
 
 ```css
 --navy:  #0C1B33   /* Primary brand dark */
 --red:   #C8102E   /* Accent / CTA colour */
+--ink:   #0D0D0D   /* Body text */
+--steel: #4A5568   /* Secondary text */
 --serif: 'Cormorant Garamond'
 --sans:  'Outfit'
 --max:   1240px    /* Max content width */
 ```
 
+Responsive breakpoints live at the bottom of the stylesheet: `1024px`, `768px`, `480px`.
+
 ## Business Content Reference
 
-- **Phone:** +27 84 908 6321
-- **Email:** selby@umqondo.co.za
+- **Phone:** +27 78 622 3345
+- **Email:** info@umqondo.co.za
 - **Address:** 5 Carol Court, Lawrence Road, Essenwood, Durban
 - **Hours:** Mon–Sat 08:00–18:00
 - **Founded:** 2008 (16+ years of service)
 - **CEO:** Selby Gumede
 
-The contact form currently has no backend — `submitForm()` shows a success message only. To wire it up, replace that function with a `fetch()` POST to a form endpoint (e.g. Formspree, Netlify Forms, or a custom API).
+## Contact Form
+
+The quote form uses **EmailJS**, but the credentials are placeholders (`YOUR_SERVICE_ID`, `YOUR_TEMPLATE_ID`, `YOUR_PUBLIC_KEY`) in every page's `js/main.js`. Until real EmailJS keys are filled in, submitting shows *"Something went wrong — please call us directly"*; the WhatsApp button and phone/email links still work. To activate it, set the three constants at the top of each `main.js`. Alternatively, replace the `emailjs.send(...)` call with a `mailto:` link or a `fetch()` POST to a form endpoint (Formspree, Netlify Forms, etc.).
