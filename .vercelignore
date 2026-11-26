@@ -1,0 +1,8 @@
+CLAUDE.md
+.claude
+.superpowers
+.DS_Store
+**/.DS_Store
+.env*
+.gitignore
+.vercelignore
